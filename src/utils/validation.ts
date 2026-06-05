@@ -3,6 +3,10 @@ import { PRODUCT_CATEGORIES } from '@/types/product'
 
 export type ValidationErrors<T> = Partial<Record<keyof T, string>>
 
+const MAX_NAME_LENGTH = 200
+const MAX_MANUFACTURER_LENGTH = 100
+const MAX_DESCRIPTION_LENGTH = 2000
+
 export function validateProductForm(data: ProductCreateDto): ValidationErrors<ProductCreateDto> {
   const errors: ValidationErrors<ProductCreateDto> = {}
 
@@ -10,10 +14,14 @@ export function validateProductForm(data: ProductCreateDto): ValidationErrors<Pr
     errors.name = 'Nazwa produktu jest wymagana'
   } else if (data.name.trim().length < 3) {
     errors.name = 'Nazwa musi mieć co najmniej 3 znaki'
+  } else if (data.name.trim().length > MAX_NAME_LENGTH) {
+    errors.name = `Nazwa może mieć maksymalnie ${MAX_NAME_LENGTH} znaków`
   }
 
   if (!data.manufacturer.trim()) {
     errors.manufacturer = 'Producent jest wymagany'
+  } else if (data.manufacturer.trim().length > MAX_MANUFACTURER_LENGTH) {
+    errors.manufacturer = `Producent może mieć maksymalnie ${MAX_MANUFACTURER_LENGTH} znaków`
   }
 
   if (!data.sku.trim()) {
@@ -36,6 +44,8 @@ export function validateProductForm(data: ProductCreateDto): ValidationErrors<Pr
 
   if (!data.description.trim()) {
     errors.description = 'Opis jest wymagany'
+  } else if (data.description.trim().length > MAX_DESCRIPTION_LENGTH) {
+    errors.description = `Opis może mieć maksymalnie ${MAX_DESCRIPTION_LENGTH} znaków`
   }
 
   return errors

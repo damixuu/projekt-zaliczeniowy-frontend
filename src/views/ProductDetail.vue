@@ -98,10 +98,14 @@ async function handleDelete(): Promise<void> {
           <dd>{{ product.stockQuantity }} szt.</dd>
         </div>
         <div>
-          <dt>Dostępność</dt>
+          <dt>Dostępność magazynowa</dt>
           <dd :style="availabilityStyle">
             {{ availabilityLabel }}
           </dd>
+        </div>
+        <div>
+          <dt>W ofercie</dt>
+          <dd>{{ product.isAvailable ? 'Tak' : 'Nie' }}</dd>
         </div>
       </dl>
 
@@ -171,7 +175,7 @@ async function handleDelete(): Promise<void> {
 
 .detail-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1rem;
   margin: 0 0 1.5rem;
 }

@@ -36,6 +36,15 @@ watch(
   },
 )
 
+watch(
+  () => formData.stockQuantity,
+  (quantity) => {
+    if (quantity <= 0) {
+      formData.isAvailable = false
+    }
+  },
+)
+
 function handleSubmit(): void {
   if (validate()) {
     emit('submit', { ...formData })
@@ -121,9 +130,18 @@ defineExpose({ handleSubmit, resetForm, setServerErrors, isValid })
       <span v-if="errors.description" class="form-error">{{ errors.description }}</span>
     </label>
 
-    <label class="form-checkbox">
-      <input v-model="formData.isAvailable" type="checkbox" />
-      <span>Produkt dostępny w ofercie</span>
+    <label class="form-checkbox" :class="{ 'form-checkbox--disabled': formData.stockQuantity <= 0 }">
+      <input
+        v-model="formData.isAvailable"
+        type="checkbox"
+        :disabled="formData.stockQuantity <= 0"
+      />
+      <span>
+        Produkt dostępny w ofercie
+        <span v-if="formData.stockQuantity <= 0" class="form-checkbox__hint">
+          (wymaga stanu magazynowego &gt; 0)
+        </span>
+      </span>
     </label>
 
     <p v-if="isEditMode" class="form-hint">
@@ -181,6 +199,14 @@ defineExpose({ handleSubmit, resetForm, setServerErrors, isValid })
   align-items: center;
   gap: 0.5rem;
   font-size: 0.9rem;
+}
+
+.form-checkbox--disabled {
+  color: var(--color-text-muted);
+}
+
+.form-checkbox__hint {
+  font-size: 0.8rem;
 }
 
 .form-error {

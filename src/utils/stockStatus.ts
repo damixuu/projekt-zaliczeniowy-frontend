@@ -33,10 +33,6 @@ export function getAvailabilityColor(stockQuantity: number): string {
   }
 }
 
-export function isProductInStock(stockQuantity: number): boolean {
-  return stockQuantity > 0
-}
-
 export function getStockLabel(stockQuantity: number): string {
   if (stockQuantity <= 0) return 'Brak na stanie'
   if (stockQuantity < 5) return `Mała ilość: ${stockQuantity} szt.`
