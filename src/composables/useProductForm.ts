@@ -20,9 +20,6 @@ interface UseProductFormReturn {
   setServerErrors: (apiErrors?: Record<string, string[]>) => void
 }
 
-/**
- * Composable walidacji formularza produktu (TypeScript).
- */
 export function useProductForm(options: UseProductFormOptions): UseProductFormReturn {
   const formData = reactive<ProductCreateDto>({ ...options.initialData })
   const errors = ref<ValidationErrors<ProductCreateDto>>({})

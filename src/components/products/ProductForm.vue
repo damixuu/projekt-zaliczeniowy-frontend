@@ -12,7 +12,6 @@ import {
 
 const props = withDefaults(
   defineProps<{
-    /** Produkt przekazany do edycji przez props (null = tryb tworzenia) */
     product?: Product | null
   }>(),
   {

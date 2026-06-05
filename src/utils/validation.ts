@@ -45,7 +45,6 @@ export function hasValidationErrors<T extends object>(errors: ValidationErrors<T
   return Object.keys(errors).length > 0
 }
 
-/** Mapuje błędy walidacji z API (400) na pola formularza — pierwsza wiadomość na pole. */
 export function mapApiErrorsToForm<T extends object>(
   apiErrors: Record<string, string[]>,
 ): ValidationErrors<T> {

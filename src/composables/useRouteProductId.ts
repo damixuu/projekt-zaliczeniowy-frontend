@@ -1,7 +1,6 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 
-/** Parsuje ID produktu z props routera (props: true) lub z route.params. */
 export function useRouteProductId(propId?: string) {
   const route = useRoute()
 

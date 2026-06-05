@@ -40,7 +40,6 @@ function handleBackdropClick(event: MouseEvent): void {
             </button>
           </header>
 
-          <!-- Uniwersalny slot na treść formularza -->
           <section class="modal-body">
             <slot />
           </section>

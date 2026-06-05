@@ -11,7 +11,6 @@ const emit = defineEmits<{
   delete: []
 }>()
 
-/** Binding styli — dynamiczne klasy w zależności od stanu produktu */
 const cardClasses = computed(() => ({
   'product-card': true,
   'product-card--available': props.product.isAvailable,
@@ -30,7 +29,6 @@ const formattedPrice = computed(() =>
   new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(props.product.price),
 )
 
-/** Binding styli — dynamiczny akcent karty (obok :class) */
 const cardAccentStyle = computed(() => ({
   borderLeftWidth: '4px',
   borderLeftStyle: 'solid' as const,

@@ -10,9 +10,6 @@ interface UseProductReturn {
   fetchProduct: (id: number) => Promise<void>
 }
 
-/**
- * Composable do pobierania pojedynczego produktu (AJAX / Axios).
- */
 export function useProduct(): UseProductReturn {
   const product = ref<Product | null>(null)
   const loading = ref(false)

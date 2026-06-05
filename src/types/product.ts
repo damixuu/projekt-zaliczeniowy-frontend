@@ -40,7 +40,6 @@ export interface ApiError {
   errors?: Record<string, string[]>
 }
 
-/** Ta sama lista co HurtowniaApi/Validation/ProductCategories.cs */
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   'Procesory',
   'Płyty główne',

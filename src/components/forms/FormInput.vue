@@ -23,7 +23,6 @@ const emit = defineEmits<{
   'update:modelValue': [value: string | number]
 }>()
 
-/** Własny v-model — synchronizacja pola formularza z komponentem nadrzędnym */
 const localValue = computed({
   get: () => props.modelValue,
   set: (value: string | number) => emit('update:modelValue', value),

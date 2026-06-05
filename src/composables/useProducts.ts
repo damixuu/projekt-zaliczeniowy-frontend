@@ -10,9 +10,6 @@ interface UseProductsReturn {
   fetchProducts: () => Promise<void>
 }
 
-/**
- * Composable do pobierania listy produktów (AJAX / Axios).
- */
 export function useProducts(): UseProductsReturn {
   const products = ref<Product[]>([])
   const loading = ref(false)
