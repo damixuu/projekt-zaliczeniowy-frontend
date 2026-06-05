@@ -4,6 +4,11 @@ import type { Product } from '@/types/product'
 
 const props = defineProps<{
   product: Product
+  deleting?: boolean
+}>()
+
+const emit = defineEmits<{
+  delete: []
 }>()
 
 /** Binding styli — dynamiczne klasy w zależności od stanu produktu */
@@ -57,6 +62,14 @@ const cardAccentStyle = computed(() => ({
       <RouterLink :to="{ name: 'product-edit', params: { id: product.id } }" class="btn btn-primary btn-sm">
         Edytuj
       </RouterLink>
+      <button
+        type="button"
+        class="btn btn-danger btn-sm"
+        :disabled="deleting"
+        @click="emit('delete')"
+      >
+        {{ deleting ? 'Usuwanie…' : 'Usuń' }}
+      </button>
     </footer>
   </article>
 </template>

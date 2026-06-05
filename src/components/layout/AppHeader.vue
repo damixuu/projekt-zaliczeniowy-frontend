@@ -12,11 +12,7 @@ const navLinks = [
   <header class="app-header">
     <div class="app-header__inner">
       <RouterLink to="/" class="app-header__brand">
-        <span class="app-header__logo">PC</span>
-        <div>
-          <strong>Hurtownia IT</strong>
-          <small>Sprzęt komputerowy B2B</small>
-        </div>
+        <img src="/hexon-logo.png" alt="HEXON" class="app-header__logo" />
       </RouterLink>
 
       <nav class="app-header__nav">
@@ -51,32 +47,20 @@ const navLinks = [
   gap: 1rem;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+  padding: 0.65rem 1.25rem;
 }
 
 .app-header__brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   color: inherit;
   text-decoration: none;
 }
 
-.app-header__brand small {
-  display: block;
-  color: var(--color-text-muted);
-  font-size: 0.75rem;
-}
-
 .app-header__logo {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--color-primary), #1d4ed8);
-  color: #fff;
-  font-weight: 800;
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .app-header__nav {

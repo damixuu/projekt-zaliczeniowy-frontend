@@ -1,16 +1,6 @@
 import apiClient from '@/api/axios'
 import type { Product, ProductCreateDto, ProductUpdateDto } from '@/types/product'
 
-/**
- * Serwis API produktów — mapowanie na endpointy .NET Web Core API + EF.
- *
- * Oczekiwane endpointy back-endu:
- *   GET    /api/products          — lista produktów
- *   GET    /api/products/{id}     — pojedynczy produkt
- *   POST   /api/products          — utworzenie
- *   PUT    /api/products/{id}     — aktualizacja
- *   DELETE /api/products/{id}     — usunięcie
- */
 export const productsApi = {
   async getAll(): Promise<Product[]> {
     const { data } = await apiClient.get<Product[]>('/products')

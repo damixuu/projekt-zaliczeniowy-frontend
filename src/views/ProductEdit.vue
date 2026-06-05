@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import ProductForm from '@/components/products/ProductForm.vue'
 import { productsApi } from '@/api/productsApi'
 import { useProduct } from '@/composables/useProduct'
-import type { ProductCreateDto } from '@/types/product'
+import { useRouteProductId } from '@/composables/useRouteProductId'
+import type { ApiError, ProductCreateDto } from '@/types/product'
 
-const route = useRoute()
+const props = defineProps<{ id: string }>()
 const router = useRouter()
-const productId = computed(() => Number(route.params.id))
+const productId = useRouteProductId(props.id)
 
 const { product, loading, error, fetchProduct } = useProduct()
 
 const saving = ref(false)
 const saveError = ref<string | null>(null)
-const saveSuccess = ref(false)
 const productFormRef = ref<InstanceType<typeof ProductForm> | null>(null)
 
 onMounted(async () => {
-  if (!Number.isNaN(productId.value)) {
+  if (productId.value) {
     await fetchProduct(productId.value)
   }
 })
@@ -28,21 +28,19 @@ async function handleUpdate(payload: ProductCreateDto): Promise<void> {
 
   saving.value = true
   saveError.value = null
-  saveSuccess.value = false
 
   try {
     await productsApi.update(product.value.id, payload)
-    saveSuccess.value = true
-    await fetchProduct(product.value.id)
+    await router.push({ name: 'product-detail', params: { id: product.value.id } })
   } catch (err) {
-    saveError.value = (err as { message?: string }).message ?? 'Nie udało się zaktualizować produktu'
+    const apiErr = err as ApiError
+    if (apiErr.errors) {
+      productFormRef.value?.setServerErrors(apiErr.errors)
+    }
+    saveError.value = apiErr.message ?? 'Nie udało się zaktualizować produktu'
   } finally {
     saving.value = false
   }
-}
-
-function handleCancel(): void {
-  router.push({ name: 'product-detail', params: { id: productId.value } })
 }
 
 function submitForm(): void {
@@ -52,15 +50,17 @@ function submitForm(): void {
 
 <template>
   <section class="page">
-    <RouterLink :to="{ name: 'product-detail', params: { id: productId } }" class="back-link">
+    <RouterLink
+      v-if="productId"
+      :to="{ name: 'product-detail', params: { id: productId } }"
+      class="back-link"
+    >
       &larr; Wróć do szczegółów
     </RouterLink>
 
     <header class="page-header">
-      <div>
-        <h1>Edycja produktu</h1>
-        <p class="page-header__subtitle">Produkt przekazany do edycji poprzez props (PUT /api/products/{id})</p>
-      </div>
+      <h1>Edycja produktu</h1>
+      <p v-if="product" class="page-header__subtitle">{{ product.name }}</p>
     </header>
 
     <div v-if="loading" class="state-box">Ładowanie produktu…</div>
@@ -69,16 +69,23 @@ function submitForm(): void {
 
     <template v-else>
       <p v-if="saveError" class="alert alert--error">{{ saveError }}</p>
-      <p v-if="saveSuccess" class="alert alert--success">Produkt został zaktualizowany.</p>
 
       <div class="edit-card">
         <ProductForm ref="productFormRef" :product="product" @submit="handleUpdate" />
 
         <footer class="edit-card__footer">
-          <button type="button" class="btn btn-secondary" :disabled="saving" @click="handleCancel">
+          <RouterLink
+            :to="{ name: 'product-detail', params: { id: product.id } }"
+            class="btn btn-secondary"
+          >
             Anuluj
-          </button>
-          <button type="button" class="btn btn-primary" :disabled="saving" @click="submitForm">
+          </RouterLink>
+          <button
+            type="button"
+            class="btn btn-primary"
+            :disabled="saving || !productFormRef?.isValid"
+            @click="submitForm"
+          >
             {{ saving ? 'Zapisywanie…' : 'Zapisz zmiany' }}
           </button>
         </footer>
@@ -125,7 +132,7 @@ function submitForm(): void {
   justify-content: flex-end;
   gap: 0.75rem;
   margin-top: 1.25rem;
-  padding-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--color-border);
 }
 </style>

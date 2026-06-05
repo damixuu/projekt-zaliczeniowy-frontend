@@ -1,6 +1,7 @@
 import { ref, type Ref } from 'vue'
 import { productsApi } from '@/api/productsApi'
 import type { ApiError, Product } from '@/types/product'
+import { toUserMessage } from '@/utils/apiError'
 
 interface UseProductsReturn {
   products: Ref<Product[]>
@@ -24,7 +25,8 @@ export function useProducts(): UseProductsReturn {
     try {
       products.value = await productsApi.getAll()
     } catch (err) {
-      error.value = err as ApiError
+      const apiErr = err as ApiError
+      error.value = { ...apiErr, message: toUserMessage(err, 'Nie udało się pobrać listy produktów.') }
       products.value = []
     } finally {
       loading.value = false

@@ -4,20 +4,18 @@ const techStack = [
   { label: 'Język', value: 'TypeScript' },
   { label: 'Routing', value: 'Vue Router' },
   { label: 'HTTP', value: 'Axios' },
-  { label: 'Back-end', value: '.NET Web Core API + Entity Framework' },
+  { label: 'Back-end', value: '.NET 8 Web API + EF Core + SQLite' },
 ] as const
 
 const features = [
-  'Szkielet Vue 3 + TypeScript — hurtownia sprzętu komputerowego (aplikacja biznesowa B2B)',
-  'Wielostronicowa aplikacja: Start, Produkty, Szczegóły, Edycja, O aplikacji',
-  'Axios + przygotowanie pod .NET Web Core API z Entity Framework',
-  'GET listy i GET pojedynczego produktu (composables + AJAX)',
-  'Composition API, komponenty zwykłe, composables',
-  'Binding danych (v-model, props) i binding styli (:class, :style)',
-  'FormModal — struktura okna formularza z uniwersalnym slotem',
-  'FormInput — synchronizacja pola przez własny v-model',
-  'ProductForm — produkt do edycji przekazany przez props',
-  'Walidacja formularza w TypeScript',
+  'Aplikacja B2B — hurtownia sprzętu komputerowego',
+  'Widoki: Start, Produkty, Szczegóły, Edycja, O aplikacji',
+  'CRUD produktów przez REST API',
+  'Composables: useProducts, useProduct, useProductForm',
+  'FormModal ze slotem (dodawanie produktu)',
+  'FormInput z własnym v-model, ProductForm z prop product',
+  'Walidacja po stronie klienta i mapowanie błędów 400 z API',
+  'Filtrowanie produktów po kategorii (ProductListFiltered)',
 ] as const
 </script>
 
@@ -25,13 +23,13 @@ const features = [
   <section class="page">
     <h1>O aplikacji</h1>
     <p class="intro">
-      Szkielet front-endu hurtowni sprzętu komputerowego — gotowy do podłączenia z back-endem
-      opartym na ASP.NET Core Web API z Entity Framework.
+      Projekt zaliczeniowy: front Vue 3 + back-end ASP.NET Core. Uruchom API, potem
+      <code>npm run dev</code> — katalog ładuje dane z <code>/api/products</code>.
     </p>
 
     <div class="about-grid">
       <section class="about-card">
-        <h2>Stack technologiczny</h2>
+        <h2>Stack</h2>
         <dl>
           <div v-for="item in techStack" :key="item.label">
             <dt>{{ item.label }}</dt>
@@ -41,7 +39,7 @@ const features = [
       </section>
 
       <section class="about-card">
-        <h2>Zaimplementowane wymagania</h2>
+        <h2>Funkcje</h2>
         <ul>
           <li v-for="feature in features" :key="feature">{{ feature }}</li>
         </ul>
@@ -49,7 +47,7 @@ const features = [
     </div>
 
     <section class="about-card about-card--api">
-      <h2>Oczekiwane endpointy API</h2>
+      <h2>Endpointy API</h2>
       <pre><code>GET    /api/products
 GET    /api/products/{id}
 POST   /api/products
@@ -64,6 +62,13 @@ DELETE /api/products/{id}</code></pre>
   max-width: 70ch;
   color: var(--color-text-muted);
   line-height: 1.6;
+}
+
+.intro code {
+  font-size: 0.9em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--color-surface-muted);
 }
 
 .about-grid {

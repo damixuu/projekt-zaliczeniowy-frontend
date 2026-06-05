@@ -26,21 +26,15 @@ const emit = defineEmits<{
 
 const isEditMode = computed(() => props.product !== null && props.product !== undefined)
 
-const initialData = computed<ProductCreateDto>(() =>
-  props.product ? productToCreateDto(props.product) : createEmptyProduct(),
-)
-
-const { formData, errors, validate } = useProductForm({
-  initialData: initialData.value,
+const { formData, errors, isValid, validate, reset, setServerErrors } = useProductForm({
+  initialData: props.product ? productToCreateDto(props.product) : createEmptyProduct(),
 })
 
 watch(
   () => props.product,
   (product) => {
-    const nextData = product ? productToCreateDto(product) : createEmptyProduct()
-    Object.assign(formData, nextData)
+    reset(product ? productToCreateDto(product) : createEmptyProduct())
   },
-  { immediate: true },
 )
 
 function handleSubmit(): void {
@@ -49,7 +43,12 @@ function handleSubmit(): void {
   }
 }
 
-defineExpose({ handleSubmit })
+function resetForm(): void {
+  const nextData = props.product ? productToCreateDto(props.product) : createEmptyProduct()
+  reset(nextData)
+}
+
+defineExpose({ handleSubmit, resetForm, setServerErrors, isValid })
 </script>
 
 <template>

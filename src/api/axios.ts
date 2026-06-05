@@ -13,11 +13,12 @@ const apiClient: AxiosInstance = axios.create({
 apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ApiError>) => {
+    const isNetwork = !error.response && (error.code === 'ERR_NETWORK' || error.code === 'ECONNREFUSED')
+
     const apiError: ApiError = {
-      message:
-        error.response?.data?.message ??
-        error.message ??
-        'Wystąpił nieoczekiwany błąd podczas komunikacji z serwerem',
+      message: isNetwork
+        ? 'Network Error'
+        : (error.response?.data?.message ?? error.message ?? 'Wystąpił nieoczekiwany błąd'),
       statusCode: error.response?.status,
       errors: error.response?.data?.errors,
     }

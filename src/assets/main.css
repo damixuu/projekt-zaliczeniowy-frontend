@@ -108,6 +108,15 @@ a {
   background: var(--color-surface-muted);
 }
 
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
 .btn-sm {
   padding: 0.45rem 0.75rem;
   font-size: 0.82rem;

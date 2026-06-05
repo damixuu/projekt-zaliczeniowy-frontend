@@ -1,6 +1,7 @@
 import { ref, type Ref } from 'vue'
 import { productsApi } from '@/api/productsApi'
 import type { ApiError, Product } from '@/types/product'
+import { toUserMessage } from '@/utils/apiError'
 
 interface UseProductReturn {
   product: Ref<Product | null>
@@ -24,7 +25,8 @@ export function useProduct(): UseProductReturn {
     try {
       product.value = await productsApi.getById(id)
     } catch (err) {
-      error.value = err as ApiError
+      const apiErr = err as ApiError
+      error.value = { ...apiErr, message: toUserMessage(err, 'Nie znaleziono produktu.') }
       product.value = null
     } finally {
       loading.value = false

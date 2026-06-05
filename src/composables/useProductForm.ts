@@ -1,6 +1,7 @@
 import { reactive, ref, watch, type Ref } from 'vue'
 import {
   hasValidationErrors,
+  mapApiErrorsToForm,
   validateProductForm,
   type ValidationErrors,
 } from '@/utils/validation'
@@ -15,7 +16,8 @@ interface UseProductFormReturn {
   errors: Ref<ValidationErrors<ProductCreateDto>>
   isValid: Ref<boolean>
   validate: () => boolean
-  reset: () => void
+  reset: (data?: ProductCreateDto) => void
+  setServerErrors: (apiErrors?: Record<string, string[]>) => void
 }
 
 /**
@@ -24,7 +26,7 @@ interface UseProductFormReturn {
 export function useProductForm(options: UseProductFormOptions): UseProductFormReturn {
   const formData = reactive<ProductCreateDto>({ ...options.initialData })
   const errors = ref<ValidationErrors<ProductCreateDto>>({})
-  const isValid = ref(false)
+  const isValid = ref(!hasValidationErrors(validateProductForm(formData)))
 
   function validate(): boolean {
     errors.value = validateProductForm(formData)
@@ -32,17 +34,25 @@ export function useProductForm(options: UseProductFormOptions): UseProductFormRe
     return isValid.value
   }
 
-  function reset(): void {
-    Object.assign(formData, options.initialData)
+  function reset(data?: ProductCreateDto): void {
+    Object.assign(formData, { ...(data ?? options.initialData) })
     errors.value = {}
+    isValid.value = !hasValidationErrors(validateProductForm(formData))
+  }
+
+  function setServerErrors(apiErrors?: Record<string, string[]>): void {
+    if (!apiErrors) return
+    errors.value = { ...errors.value, ...mapApiErrorsToForm<ProductCreateDto>(apiErrors) }
     isValid.value = false
   }
 
   watch(
     formData,
     () => {
+      const fieldErrors = validateProductForm(formData)
+      isValid.value = !hasValidationErrors(fieldErrors)
       if (Object.keys(errors.value).length > 0) {
-        validate()
+        errors.value = fieldErrors
       }
     },
     { deep: true },
@@ -54,5 +64,6 @@ export function useProductForm(options: UseProductFormOptions): UseProductFormRe
     isValid,
     validate,
     reset,
+    setServerErrors,
   }
 }

@@ -2,14 +2,20 @@
 
 Szkielet aplikacji front-end Vue 3 + TypeScript dla hurtowni sprzętu komputerowego (B2B).
 
-## Uruchomienie
+## Uruchomienie (kolejność E2E)
+
+1. **Back-end** — w katalogu `HurtowniaApi` uruchom API (np. `dotnet run`).  
+   Domyślnie: `https://localhost:7001` (certyfikat deweloperski — zaakceptuj ostrzeżenie przeglądarki przy bezpośrednim teście API).
+
+2. **Front-end** — w tym katalogu:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Aplikacja domyślnie startuje pod adresem `http://localhost:5173`.
+Aplikacja domyślnie startuje pod adresem `http://localhost:5173`.  
+Proxy Vite przekierowuje `/api` na back-end — dane z API ładują się na `/produkty` oraz widokach szczegółów/edycji (wymagany uruchomiony back-end).
 
 ## Konfiguracja API (.NET Web Core)
 

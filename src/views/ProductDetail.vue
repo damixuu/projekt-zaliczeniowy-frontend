@@ -1,14 +1,20 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { productsApi } from '@/api/productsApi'
 import { useProduct } from '@/composables/useProduct'
+import { useRouteProductId } from '@/composables/useRouteProductId'
+import type { ApiError } from '@/types/product'
 
-const route = useRoute()
-const productId = computed(() => Number(route.params.id))
+const props = defineProps<{ id: string }>()
+const router = useRouter()
+const productId = useRouteProductId(props.id)
 
 const { product, loading, error, fetchProduct } = useProduct()
 
-/** Binding styli — kolor statusu dostępności */
+const deleting = ref(false)
+const deleteError = ref<string | null>(null)
+
 const availabilityStyle = computed(() => ({
   color: product.value?.isAvailable ? 'var(--color-success)' : 'var(--color-text-muted)',
   fontWeight: '700',
@@ -20,10 +26,31 @@ const formattedPrice = computed(() => {
 })
 
 onMounted(async () => {
-  if (!Number.isNaN(productId.value)) {
+  if (productId.value) {
     await fetchProduct(productId.value)
   }
 })
+
+async function handleDelete(): Promise<void> {
+  if (!product.value) return
+
+  const confirmed = window.confirm(
+    `Czy na pewno usunąć produkt „${product.value.name}" (SKU: ${product.value.sku})?`,
+  )
+  if (!confirmed) return
+
+  deleting.value = true
+  deleteError.value = null
+
+  try {
+    await productsApi.remove(product.value.id)
+    await router.push({ name: 'products' })
+  } catch (err) {
+    deleteError.value = (err as ApiError).message ?? 'Nie udało się usunąć produktu'
+  } finally {
+    deleting.value = false
+  }
+}
 </script>
 
 <template>
@@ -32,6 +59,7 @@ onMounted(async () => {
 
     <div v-if="loading" class="state-box">Ładowanie produktu…</div>
     <p v-else-if="error" class="alert alert--error">{{ error.message }}</p>
+    <p v-else-if="deleteError" class="alert alert--error">{{ deleteError }}</p>
     <p v-else-if="!product" class="state-box">Nie znaleziono produktu.</p>
 
     <article v-else class="detail-card">
@@ -41,9 +69,14 @@ onMounted(async () => {
           <h1>{{ product.name }}</h1>
           <p class="detail-card__meta">{{ product.manufacturer }} · SKU: {{ product.sku }}</p>
         </div>
-        <RouterLink :to="{ name: 'product-edit', params: { id: product.id } }" class="btn btn-primary">
-          Edytuj
-        </RouterLink>
+        <div class="detail-card__actions">
+          <RouterLink :to="{ name: 'product-edit', params: { id: product.id } }" class="btn btn-primary">
+            Edytuj
+          </RouterLink>
+          <button type="button" class="btn btn-danger" :disabled="deleting" @click="handleDelete">
+            {{ deleting ? 'Usuwanie…' : 'Usuń' }}
+          </button>
+        </div>
       </header>
 
       <dl class="detail-grid">
@@ -101,6 +134,12 @@ onMounted(async () => {
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.5rem;
+}
+
+.detail-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .detail-card__category {

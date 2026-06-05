@@ -44,3 +44,18 @@ export function validateProductForm(data: ProductCreateDto): ValidationErrors<Pr
 export function hasValidationErrors<T extends object>(errors: ValidationErrors<T>): boolean {
   return Object.keys(errors).length > 0
 }
+
+/** Mapuje błędy walidacji z API (400) na pola formularza — pierwsza wiadomość na pole. */
+export function mapApiErrorsToForm<T extends object>(
+  apiErrors: Record<string, string[]>,
+): ValidationErrors<T> {
+  const mapped: ValidationErrors<T> = {}
+
+  for (const [key, messages] of Object.entries(apiErrors)) {
+    if (messages?.length) {
+      mapped[key as keyof T] = messages[0]
+    }
+  }
+
+  return mapped
+}

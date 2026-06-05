@@ -5,6 +5,11 @@ import type { Product } from '@/types/product'
 defineProps<{
   products: Product[]
   loading?: boolean
+  deletingId?: number | null
+}>()
+
+const emit = defineEmits<{
+  delete: [product: Product]
 }>()
 </script>
 
@@ -18,7 +23,13 @@ defineProps<{
   </div>
 
   <div v-else class="product-list">
-    <ProductCard v-for="product in products" :key="product.id" :product="product" />
+    <ProductCard
+      v-for="product in products"
+      :key="product.id"
+      :product="product"
+      :deleting="deletingId === product.id"
+      @delete="emit('delete', product)"
+    />
   </div>
 </template>
 

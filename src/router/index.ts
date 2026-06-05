@@ -6,33 +6,33 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: () => import('@/views/HomeView.vue'),
+      component: () => import('@/views/Home.vue'),
       meta: { title: 'Start' },
     },
     {
       path: '/produkty',
       name: 'products',
-      component: () => import('@/views/ProductsView.vue'),
+      component: () => import('@/views/Products.vue'),
       meta: { title: 'Produkty' },
     },
     {
       path: '/produkty/:id',
       name: 'product-detail',
-      component: () => import('@/views/ProductDetailView.vue'),
+      component: () => import('@/views/ProductDetail.vue'),
       meta: { title: 'Szczegóły produktu' },
       props: true,
     },
     {
       path: '/produkty/:id/edycja',
       name: 'product-edit',
-      component: () => import('@/views/ProductEditView.vue'),
+      component: () => import('@/views/ProductEdit.vue'),
       meta: { title: 'Edycja produktu' },
       props: true,
     },
     {
       path: '/o-aplikacji',
       name: 'about',
-      component: () => import('@/views/AboutView.vue'),
+      component: () => import('@/views/About.vue'),
       meta: { title: 'O aplikacji' },
     },
     {
@@ -43,8 +43,8 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
-  const title = typeof to.meta.title === 'string' ? to.meta.title : 'Hurtownia IT'
-  document.title = `${title} | Hurtownia Sprzętu Komputerowego`
+  const title = typeof to.meta.title === 'string' ? to.meta.title : 'Start'
+  document.title = `${title} | HEXON`
 })
 
 export default router
