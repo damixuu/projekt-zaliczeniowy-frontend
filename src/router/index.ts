@@ -30,10 +30,14 @@ const router = createRouter({
       props: true,
     },
     {
-      path: '/o-aplikacji',
+      path: '/o-firmie',
       name: 'about',
       component: () => import('@/views/About.vue'),
-      meta: { title: 'O aplikacji' },
+      meta: { title: 'O firmie' },
+    },
+    {
+      path: '/o-aplikacji',
+      redirect: { name: 'about' },
     },
     {
       path: '/:pathMatch(.*)*',

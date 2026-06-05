@@ -9,7 +9,7 @@ import AppHeader from '@/components/layout/AppHeader.vue'
       <slot />
     </main>
     <footer class="app-layout__footer">
-      <p>&copy; {{ new Date().getFullYear() }} HEXON — Hurtownia Sprzętu Komputerowego</p>
+      <p>&copy; {{ new Date().getFullYear() }} HEXON - Hurtownia Sprzętu Komputerowego</p>
     </footer>
   </div>
 </template>

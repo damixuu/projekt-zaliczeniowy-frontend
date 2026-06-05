@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 const navLinks = [
   { name: 'home', label: 'Start' },
   { name: 'products', label: 'Produkty' },
-  { name: 'about', label: 'O aplikacji' },
+  { name: 'about', label: 'O firmie' },
 ] as const
 </script>
 

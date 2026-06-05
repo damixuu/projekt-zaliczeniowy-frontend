@@ -5,6 +5,7 @@ import { productsApi } from '@/api/productsApi'
 import { useProduct } from '@/composables/useProduct'
 import { useRouteProductId } from '@/composables/useRouteProductId'
 import type { ApiError } from '@/types/product'
+import { getAvailabilityColor, getAvailabilityLabel } from '@/utils/stockStatus'
 
 const props = defineProps<{ id: string }>()
 const router = useRouter()
@@ -15,10 +16,18 @@ const { product, loading, error, fetchProduct } = useProduct()
 const deleting = ref(false)
 const deleteError = ref<string | null>(null)
 
-const availabilityStyle = computed(() => ({
-  color: product.value?.isAvailable ? 'var(--color-success)' : 'var(--color-text-muted)',
-  fontWeight: '700',
-}))
+const availabilityStyle = computed(() => {
+  if (!product.value) return {}
+  return {
+    color: getAvailabilityColor(product.value.stockQuantity),
+    fontWeight: '700',
+  }
+})
+
+const availabilityLabel = computed(() => {
+  if (!product.value) return ''
+  return getAvailabilityLabel(product.value.stockQuantity)
+})
 
 const formattedPrice = computed(() => {
   if (!product.value) return ''
@@ -91,7 +100,7 @@ async function handleDelete(): Promise<void> {
         <div>
           <dt>Dostępność</dt>
           <dd :style="availabilityStyle">
-            {{ product.isAvailable ? 'Dostępny' : 'Niedostępny' }}
+            {{ availabilityLabel }}
           </dd>
         </div>
       </dl>

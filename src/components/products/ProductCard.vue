@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Product } from '@/types/product'
+import {
+  getAvailabilityColor,
+  getAvailabilityLabel,
+  getStockAvailabilityLevel,
+  getStockLabel,
+} from '@/utils/stockStatus'
 
 const props = defineProps<{
   product: Product
@@ -11,18 +17,31 @@ const emit = defineEmits<{
   delete: []
 }>()
 
+const stockLevel = computed(() => getStockAvailabilityLevel(props.product.stockQuantity))
+
 const cardClasses = computed(() => ({
   'product-card': true,
-  'product-card--available': props.product.isAvailable,
-  'product-card--unavailable': !props.product.isAvailable,
-  'product-card--low-stock': props.product.stockQuantity > 0 && props.product.stockQuantity <= 5,
-  'product-card--out-of-stock': props.product.stockQuantity === 0,
+  'product-card--high-stock': stockLevel.value === 'high',
+  'product-card--medium-stock': stockLevel.value === 'medium',
+  'product-card--low-stock': stockLevel.value === 'low',
+  'product-card--out-of-stock': stockLevel.value === 'unavailable',
 }))
 
-const stockLabel = computed(() => {
-  if (props.product.stockQuantity === 0) return 'Brak na stanie'
-  if (props.product.stockQuantity <= 5) return `Niski stan: ${props.product.stockQuantity} szt.`
-  return `Na stanie: ${props.product.stockQuantity} szt.`
+const stockLabel = computed(() => getStockLabel(props.product.stockQuantity))
+
+const availabilityLabel = computed(() => getAvailabilityLabel(props.product.stockQuantity))
+
+const badgeClass = computed(() => {
+  switch (stockLevel.value) {
+    case 'high':
+      return 'product-card__badge--high'
+    case 'medium':
+      return 'product-card__badge--medium'
+    case 'low':
+      return 'product-card__badge--low'
+    default:
+      return 'product-card__badge--off'
+  }
 })
 
 const formattedPrice = computed(() =>
@@ -32,7 +51,7 @@ const formattedPrice = computed(() =>
 const cardAccentStyle = computed(() => ({
   borderLeftWidth: '4px',
   borderLeftStyle: 'solid' as const,
-  borderLeftColor: props.product.isAvailable ? 'var(--color-success)' : 'var(--color-text-muted)',
+  borderLeftColor: getAvailabilityColor(props.product.stockQuantity),
 }))
 </script>
 
@@ -40,11 +59,8 @@ const cardAccentStyle = computed(() => ({
   <article :class="cardClasses" :style="cardAccentStyle">
     <header class="product-card__header">
       <span class="product-card__category">{{ product.category }}</span>
-      <span
-        class="product-card__badge"
-        :class="product.isAvailable ? 'product-card__badge--ok' : 'product-card__badge--off'"
-      >
-        {{ product.isAvailable ? 'Dostępny' : 'Niedostępny' }}
+      <span class="product-card__badge" :class="badgeClass">
+        {{ availabilityLabel }}
       </span>
     </header>
 
@@ -92,16 +108,21 @@ const cardAccentStyle = computed(() => ({
   box-shadow: 0 12px 24px rgb(15 23 42 / 8%);
 }
 
-.product-card--unavailable {
+.product-card--out-of-stock {
   opacity: 0.85;
+  background: linear-gradient(180deg, rgb(100 116 139 / 6%), transparent);
 }
 
 .product-card--low-stock {
-  background: linear-gradient(180deg, rgb(245 158 11 / 6%), transparent);
+  background: linear-gradient(180deg, rgb(220 38 38 / 6%), transparent);
 }
 
-.product-card--out-of-stock {
-  background: linear-gradient(180deg, rgb(239 68 68 / 6%), transparent);
+.product-card--medium-stock {
+  background: linear-gradient(180deg, rgb(217 119 6 / 8%), transparent);
+}
+
+.product-card--high-stock {
+  background: linear-gradient(180deg, rgb(22 163 74 / 6%), transparent);
 }
 
 .product-card__header {
@@ -126,9 +147,19 @@ const cardAccentStyle = computed(() => ({
   font-weight: 700;
 }
 
-.product-card__badge--ok {
+.product-card__badge--high {
   background: rgb(34 197 94 / 15%);
   color: var(--color-success);
+}
+
+.product-card__badge--medium {
+  background: rgb(217 119 6 / 15%);
+  color: var(--color-warning);
+}
+
+.product-card__badge--low {
+  background: rgb(220 38 38 / 15%);
+  color: var(--color-danger);
 }
 
 .product-card__badge--off {

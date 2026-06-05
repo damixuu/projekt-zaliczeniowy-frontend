@@ -19,7 +19,7 @@ export function validateProductForm(data: ProductCreateDto): ValidationErrors<Pr
   if (!data.sku.trim()) {
     errors.sku = 'SKU jest wymagane'
   } else if (!/^[A-Z0-9-]{3,20}$/i.test(data.sku)) {
-    errors.sku = 'SKU: 3–20 znaków alfanumerycznych lub myślnik'
+    errors.sku = 'SKU: 3-20 znaków alfanumerycznych lub myślnik'
   }
 
   if (!PRODUCT_CATEGORIES.includes(data.category)) {

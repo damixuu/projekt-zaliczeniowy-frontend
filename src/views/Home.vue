@@ -8,7 +8,7 @@ const now = ref(new Date())
 let clockTimer: ReturnType<typeof setInterval> | undefined
 
 const totalProducts = computed(() => products.value.length)
-const availableProducts = computed(() => products.value.filter((p) => p.isAvailable).length)
+const availableProducts = computed(() => products.value.filter((p) => p.stockQuantity > 0).length)
 
 const formattedDate = computed(() =>
   new Intl.DateTimeFormat('pl-PL', {
@@ -42,12 +42,12 @@ onUnmounted(() => {
 <template>
   <section class="page home">
     <div class="home__intro">
-      <img src="/hexon-logo.png" alt="HEXON — Hurtownia sprzętu komputerowego" class="home__logo" />
+      <img src="/hexon-logo.png" alt="HEXON - Hurtownia sprzętu komputerowego" class="home__logo" />
 
       <p class="home__eyebrow">Hurtownia sprzętu komputerowego</p>
       <h1 class="home__title">HEXON</h1>
       <p class="home__text">
-        Profesjonalna hurtownia B2B — katalog produktów IT, stany magazynowe i obsługa partnerów
+        Profesjonalna hurtownia B2B - katalog produktów IT, stany magazynowe i obsługa partnerów
         handlowych w jednym miejscu.
       </p>
 

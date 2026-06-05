@@ -79,7 +79,7 @@ async function handleDelete(product: Product): Promise<void> {
     <header class="page-header">
       <div>
         <h1>Katalog produktów</h1>
-        <p class="page-header__subtitle">Katalog z API — dodawanie w oknie modalnym</p>
+        <p class="page-header__subtitle">Katalog z API - dodawanie w oknie modalnym</p>
       </div>
 
       <div class="page-header__actions">
