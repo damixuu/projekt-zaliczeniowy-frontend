@@ -6,6 +6,7 @@ import { productsApi } from '@/api/productsApi'
 import { useProduct } from '@/composables/useProduct'
 import { useRouteProductId } from '@/composables/useRouteProductId'
 import type { ApiError, ProductCreateDto } from '@/types/product'
+import { toast } from 'vue3-toastify'
 
 const props = defineProps<{ id: string }>()
 const router = useRouter()
@@ -31,6 +32,7 @@ async function handleUpdate(payload: ProductCreateDto): Promise<void> {
 
   try {
     await productsApi.update(product.value.id, payload)
+    toast.success('Produkt został zaktualizowany'),
     await router.push({ name: 'product-detail', params: { id: product.value.id } })
   } catch (err) {
     const apiErr = err as ApiError

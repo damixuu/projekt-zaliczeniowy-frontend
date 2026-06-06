@@ -6,6 +6,7 @@ import ProductListFiltered from '@/components/products/ProductListFiltered.vue'
 import { productsApi } from '@/api/productsApi'
 import { useProducts } from '@/composables/useProducts'
 import { PRODUCT_CATEGORIES, type ApiError, type Product, type ProductCategory, type ProductCreateDto } from '@/types/product'
+import { toast } from 'vue3-toastify'
 
 const { products, loading, error, fetchProducts } = useProducts()
 
@@ -37,6 +38,7 @@ async function handleCreate(payload: ProductCreateDto): Promise<void> {
 
   try {
     await productsApi.create(payload)
+    toast.success('Produkt został dodany')
     closeCreateModal()
     await fetchProducts()
   } catch (err) {
@@ -65,6 +67,7 @@ async function handleDelete(product: Product): Promise<void> {
 
   try {
     await productsApi.remove(product.id)
+    toast.success('Produkt został usunięty')
     await fetchProducts()
   } catch (err) {
     deleteError.value = (err as ApiError).message ?? 'Nie udało się usunąć produktu'
