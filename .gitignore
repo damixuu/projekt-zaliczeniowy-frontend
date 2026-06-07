@@ -3,5 +3,8 @@ dist
 *.local
 *.tsbuildinfo
 .DS_Store
+
+# Env — commit .env.example; lokalna kopia .env nie trafia do repo
+.env
 .env.local
 .env.*.local
